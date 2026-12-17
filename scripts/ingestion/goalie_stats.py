@@ -289,8 +289,9 @@ def get_goalie_games(
     limit = 100
 
     cayenne = (
-        f'gameDate>="{start_date} 00:00:00" '
-        f'and gameDate<="{end_date} 23:59:59"'
+        f'gameDate<="{end_date} 23:59:59" '
+        f'and gameDate>="{start_date}" '
+        f'and gameTypeId=2'
     )
 
     params = {
