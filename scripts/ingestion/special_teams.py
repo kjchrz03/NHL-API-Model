@@ -352,7 +352,6 @@ def get_special_teams_by_game(
         raise ValueError(
             f"Unsupported special teams type: {stat_type}"
         )
-
     url = (
         "https://api.nhle.com/"
         f"stats/rest/en/team/{stat_type}"
@@ -361,8 +360,8 @@ def get_special_teams_by_game(
     limit = 100
 
     cayenne = (
-        f'gameDate>="{start_date} 00:00:00" '
-        f'and gameDate<="{end_date} 23:59:59" '
+        f'gameDate<="{end_date} 23:59:59" '
+        f'and gameDate>="{start_date}" '
         f'and gameTypeId=2'
     )
 
